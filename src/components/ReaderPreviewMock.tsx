@@ -15,28 +15,28 @@ const DEMO_SEQUENCE = DEMO_SENTENCES.flatMap((sentence, sentenceIndex) =>
   })),
 );
 
-const FADE_MS = 100;
-const PAUSE_AFTER_SENTENCE_MS = 700;
+const TICK_MS = 40;
 const DEFAULT_WPM = 280;
 
 function msPerWord(wpm: number) {
   return Math.round(60000 / Math.max(wpm, 60));
 }
 
-/** Animowany podgląd RSVP — dwa zdania, słowa po kolei. */
+/** Animowany podgląd RSVP — ciągła pętla, bez pauz. */
 export function ReaderPreviewMock() {
   const [wordIndex, setWordIndex] = useState(0);
-  const [fading, setFading] = useState(false);
   const [focalOffset, setFocalOffset] = useState(0);
   const [gapH, setGapH] = useState(28);
   const [wpm, setWpm] = useState(DEFAULT_WPM);
+
+  const wpmRef = useRef(wpm);
+  wpmRef.current = wpm;
 
   const entry = DEMO_SEQUENCE[wordIndex] ?? DEMO_SEQUENCE[0];
   const word = entry.word;
   const { before, pivot, after } = splitWordAtOrp(word);
   const percent = Math.round(((wordIndex + 1) / DEMO_SEQUENCE.length) * 100);
   const sentenceNo = entry.sentenceIndex + 1;
-  const wordMs = msPerWord(wpm);
 
   const beforeRef = useRef<HTMLSpanElement>(null);
   const pivotRef = useRef<HTMLSpanElement>(null);
@@ -51,31 +51,20 @@ export function ReaderPreviewMock() {
     if (rect) {
       setGapH(Math.max(rect.height + 14, 22));
     }
-  }, [word, before, pivot, after, fading]);
+  }, [word, before, pivot, after]);
 
   useEffect(() => {
-    const nextIndex = (wordIndex + 1) % DEMO_SEQUENCE.length;
-    const isLastInSentence =
-      DEMO_SEQUENCE[nextIndex].sentenceIndex !== entry.sentenceIndex;
-    const delay = isLastInSentence
-      ? wordMs + PAUSE_AFTER_SENTENCE_MS
-      : wordMs;
+    let elapsed = 0;
 
-    let fadeTimer: ReturnType<typeof setTimeout>;
+    const id = setInterval(() => {
+      elapsed += TICK_MS;
+      if (elapsed < msPerWord(wpmRef.current)) return;
+      elapsed = 0;
+      setWordIndex((i) => (i + 1) % DEMO_SEQUENCE.length);
+    }, TICK_MS);
 
-    const advanceTimer = setTimeout(() => {
-      setFading(true);
-      fadeTimer = setTimeout(() => {
-        setWordIndex(nextIndex);
-        setFading(false);
-      }, FADE_MS);
-    }, delay);
-
-    return () => {
-      clearTimeout(advanceTimer);
-      clearTimeout(fadeTimer);
-    };
-  }, [wordIndex, entry.sentenceIndex, wordMs]);
+    return () => clearInterval(id);
+  }, []);
 
   const crosshairStyle = { "--gap-h": `${gapH}px` } as React.CSSProperties;
 
@@ -87,24 +76,22 @@ export function ReaderPreviewMock() {
 
       <div className="relative flex h-[5.5rem] items-center justify-center overflow-hidden">
         <div
-          className="hero-preview-focal-h pointer-events-none absolute inset-x-3 top-1/2 -translate-y-1/2"
+          className="reader-focal-line-h pointer-events-none absolute inset-x-3 top-1/2 z-0 -translate-y-1/2"
           aria-hidden
         />
 
         <div
-          className="hero-preview-crosshair-v pointer-events-none absolute top-3 bottom-3 left-1/2 -translate-x-1/2"
+          className="reader-focal-crosshair-v"
           style={crosshairStyle}
           aria-hidden
         >
-          <span className="hero-preview-focal-v-top" />
-          <span className="hero-preview-focal-v-bottom" />
+          <span className="reader-focal-v-top" />
+          <span className="reader-focal-v-bottom" />
         </div>
 
         <p
           ref={wordRef}
-          className={`font-reader pointer-events-none absolute left-1/2 top-1/2 z-10 inline-flex items-baseline whitespace-nowrap text-[1.65rem] font-semibold tracking-tight transition-opacity duration-100 sm:text-[1.85rem] ${
-            fading ? "opacity-0" : "opacity-100"
-          }`}
+          className="font-reader pointer-events-none absolute left-1/2 top-1/2 z-10 inline-flex items-baseline whitespace-nowrap text-[1.65rem] font-semibold tracking-tight sm:text-[1.85rem]"
           style={{ transform: `translate(calc(-${focalOffset}px), -50%)` }}
         >
           <span ref={beforeRef} className="text-zinc-900">

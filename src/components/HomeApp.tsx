@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import type { ParsedBook } from "@/types/book";
 import { parseBookFile } from "@/lib/parsers";
 import { getProgress } from "@/lib/storage";
+import { HomeFeatureSections } from "./HomeFeatureSections";
 import { HomeHero } from "./HomeHero";
 import { RSVPReader } from "./RSVPReader";
 
@@ -63,6 +64,8 @@ export function HomeApp() {
         fileInputRef={fileInputRef}
         onFileChange={onFileChange}
       />
+
+      <HomeFeatureSections />
 
       {error && (
         <p className="mx-auto mb-16 max-w-2xl px-4 text-center text-sm text-red-300">
