@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Read Like A King · Kosiarka Kosiorka
 
-## Getting Started
+RSVP speed reader — PDF, EPUB, MOBI z regulacją WPM, ORP, Focus Music i zapisem postępu.
 
-First, run the development server:
+**GitHub:** [ddamdam/read-like-a-king-speed-reader-rsvp-](https://github.com/ddamdam/read-like-a-king-speed-reader-rsvp-)
+
+## Jak uruchomić lokalnie (Windows)
+
+### Sposób 1 — najprostszy
+
+Kliknij dwukrotnie plik **`URUCHOM.bat`** w folderze projektu. Otworzy się przeglądarka na [http://localhost:3000](http://localhost:3000).
+
+### Sposób 2 — terminal
 
 ```bash
+cd c:\Users\damian.dametka\Desktop\rsvp
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Potem wejdź na: **http://localhost:3000**
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Dlaczego program się nie odpala?
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Problem | Rozwiązanie |
+|--------|-------------|
+| Brak Node.js | Zainstaluj z [nodejs.org](https://nodejs.org/) (LTS), potem uruchom ponownie |
+| `npm` nie znaleziony | Zamknij i otwórz terminal po instalacji Node |
+| Port 3000 zajęty | Zamknij inne okno z `npm run dev` lub użyj: `npx next dev --port 3001` |
+| Brak `node_modules` | W folderze projektu uruchom: `npm install` |
+| Otwierasz folder zamiast serwera | Nie klikaj `index.html` — musi działać serwer Next.js (`npm run dev`) |
 
-## Learn More
+## Key Features
 
-To learn more about Next.js, take a look at the following resources:
+- **Optimal Focal Point (ORP)** — dynamiczne podświetlenie środka słowa
+- **Monospaced Precision** — JetBrains Mono, bez „drgania” tekstu
+- **Focus Music** — ambient: deszcz, brown noise, pad, kawiarnia
+- **Progress Tracking** — pasek postępu i licznik słów na żywo
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Skróty
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Spacja** — start / pauza
+- **← →** — przeskok o 10 słów
 
-## Deploy on Vercel
+## Wgranie zmian na GitHub
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Po każdej większej zmianie w projekcie:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Kliknij dwukrotnie **`WGRAJ-GITHUB.bat`** (wpisz opis commita albo Enter = `Update`).
+2. Albo w terminalu:
+
+```bash
+git add -A
+git commit -m "Opis zmian"
+git push
+```
+
+Pierwszy raz na tym komputerze GitHub może poprosić o logowanie (przeglądarka lub token).

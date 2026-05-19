@@ -1,15 +1,19 @@
 {
-  "name": "rsvp",
+  "name": "kosiarka-kosiorka",
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --port 3000",
+    "dev:open": "start http://localhost:3000 && next dev --port 3000",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
+    "@lingo-reader/mobi-parser": "^0.4.6",
+    "epubjs": "^0.3.93",
     "next": "16.2.6",
+    "pdfjs-dist": "^5.7.284",
     "react": "19.2.4",
     "react-dom": "19.2.4"
   },
